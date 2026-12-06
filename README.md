@@ -182,3 +182,7 @@ its section, e.g.
 fast_turn_ms_1 = 45
 ```
 
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).

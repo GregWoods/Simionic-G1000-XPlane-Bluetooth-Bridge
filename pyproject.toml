@@ -2,6 +2,7 @@
 name = "xplane-simionic-g1000-ble-bridge"
 version = "0.1.0"
 description = "Bridge Simionic G1000 Bluetooth LE bezels to X-Plane 12 via its built-in Web API"
+license = "MIT"
 requires-python = ">=3.11"
 dependencies = ["bleak>=1.0", "websockets>=13"]
 
