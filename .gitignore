@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp
+*.log
+# Written by the app (your own bezels/aircraft)
+known_devices.json
+aircraft_maps.json

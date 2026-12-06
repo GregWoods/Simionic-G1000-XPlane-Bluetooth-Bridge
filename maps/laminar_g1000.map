@@ -1,0 +1,348 @@
+# =====================================================================
+# Simionic SHB1000 -> X-Plane 12: Laminar Research built-in G1000
+# (default Cessna 172 SP G1000 and other aircraft using X-Plane's own G1000)
+#
+# PFD role -> sim/GPS/g1000n1_*   (pilot PFD)
+# MFD role -> sim/GPS/g1000n3_*   (MFD)
+#   (g1000n2_* is the co-pilot PFD, if you want a bezel for that, add a role)
+#
+# Syntax: see template.map. Short version:
+#   ROLE_XX   = command                 press byte XX -> command once
+#   ROLE_XX_L = command                 long press (short command then fires on release)
+#   +command                            hold while the button is held
+#   command*5                           send 5 times
+#   cmd_a, cmd_b                        several commands in order
+#   command  jump=dataref:step:wrap     when the knob outruns X-Plane (one command
+#                                       per frame), write the dataref directly
+#                                       instead of dropping clicks (used on HDG)
+#   command  jump=a|b|-:step:wrap  jump_by=selector
+#                                       the selector dataref's value (0, 1, 2...)
+#                                       picks the dataref to write; "-" = none.
+#                                       CRS: the CDI source picks NAV1/NAV2 OBS;
+#                                       on GPS, CRS stays commands only
+#   command  fast                       knob acceleration: x2 when turned fast,
+#                                       plus wrong-direction bounce filtering.
+#                                       Off unless a line has it (HDG, CRS).
+#   unassigned                          do nothing
+# Release bytes (press byte + 1) do not need entries.
+# =====================================================================
+
+[PFD]
+# ---- PFD bezel (pilot PFD) ----
+
+# --- Left side ---
+# NAV VOL knob
+PFD_4D = sim/GPS/g1000n1_nvol_dn
+# NAV VOL knob
+PFD_4C = sim/GPS/g1000n1_nvol_up
+# NAV VOL push (ID) - long press toggles avionics
+PFD_4E = sim/GPS/g1000n1_nvol
+PFD_4E_L = sim/systems/avionics_toggle
+# NAV flip-flop
+PFD_4A = sim/GPS/g1000n1_nav_ff
+# NAV outer knob
+PFD_53 = sim/GPS/g1000n1_nav_outer_down
+# NAV outer knob
+PFD_52 = sim/GPS/g1000n1_nav_outer_up
+# NAV inner knob
+PFD_51 = sim/GPS/g1000n1_nav_inner_down
+# NAV inner knob
+PFD_50 = sim/GPS/g1000n1_nav_inner_up
+# NAV knob push (NAV1/NAV2)
+PFD_54 = sim/GPS/g1000n1_nav12
+# HDG knob
+PFD_45 = sim/GPS/g1000n1_hdg_down  fast  jump=sim/cockpit2/autopilot/heading_dial_deg_mag_pilot:-1:360
+# HDG knob
+PFD_44 = sim/GPS/g1000n1_hdg_up  fast  jump=sim/cockpit2/autopilot/heading_dial_deg_mag_pilot:+1:360
+# HDG knob push (sync)
+PFD_56 = sim/GPS/g1000n1_hdg_sync
+
+# --- Autopilot keys ---
+# AP
+PFD_5C = sim/GPS/g1000n1_ap
+# FD
+PFD_40 = sim/GPS/g1000n1_fd
+# HDG
+PFD_64 = sim/GPS/g1000n1_hdg
+# ALT
+PFD_42 = sim/GPS/g1000n1_alt
+# NAV
+PFD_62 = sim/GPS/g1000n1_nav
+# VNV
+PFD_3C = sim/GPS/g1000n1_vnv
+# APR
+PFD_60 = sim/GPS/g1000n1_apr
+# BC
+PFD_3A = sim/GPS/g1000n1_bc
+# VS
+PFD_5E = sim/GPS/g1000n1_vs
+# FLC
+PFD_5A = sim/GPS/g1000n1_flc
+# NOSE UP - long press = 5 steps
+PFD_38 = sim/GPS/g1000n1_nose_up
+PFD_38_L = sim/GPS/g1000n1_nose_up*5
+# NOSE DN - long press = 5 steps
+PFD_3E = sim/GPS/g1000n1_nose_down
+PFD_3E_L = sim/GPS/g1000n1_nose_down*5
+# ALT outer knob
+PFD_49 = sim/GPS/g1000n1_alt_outer_down
+# ALT outer knob
+PFD_48 = sim/GPS/g1000n1_alt_outer_up
+# ALT inner knob
+PFD_47 = sim/GPS/g1000n1_alt_inner_down
+# ALT inner knob
+PFD_46 = sim/GPS/g1000n1_alt_inner_up
+# ALT knob push (X-Plane has no command for it)
+PFD_58 = unassigned
+
+# --- Softkeys ---
+# Softkey 1
+PFD_9C = sim/GPS/g1000n1_softkey1
+# Softkey 2
+PFD_9E = sim/GPS/g1000n1_softkey2
+# Softkey 3
+PFD_A0 = sim/GPS/g1000n1_softkey3
+# Softkey 4
+PFD_A2 = sim/GPS/g1000n1_softkey4
+# Softkey 5
+PFD_A4 = sim/GPS/g1000n1_softkey5
+# Softkey 6
+PFD_A6 = sim/GPS/g1000n1_softkey6
+# Softkey 7
+PFD_A8 = sim/GPS/g1000n1_softkey7
+# Softkey 8
+PFD_AA = sim/GPS/g1000n1_softkey8
+# Softkey 9
+PFD_AC = sim/GPS/g1000n1_softkey9
+# Softkey 10
+PFD_AE = sim/GPS/g1000n1_softkey10
+# Softkey 11
+PFD_B0 = sim/GPS/g1000n1_softkey11
+# Softkey 12
+PFD_B2 = sim/GPS/g1000n1_softkey12
+
+# --- Right side ---
+# COM VOL knob
+PFD_25 = sim/GPS/g1000n1_cvol_dn
+# COM VOL knob
+PFD_24 = sim/GPS/g1000n1_cvol_up
+# COM VOL push (squelch)
+PFD_CE = sim/GPS/g1000n1_cvol
+# COM flip-flop
+PFD_CA = sim/GPS/g1000n1_com_ff
+# COM outer knob
+PFD_6D = sim/GPS/g1000n1_com_outer_down
+# COM outer knob
+PFD_6C = sim/GPS/g1000n1_com_outer_up
+# COM inner knob
+PFD_6B = sim/GPS/g1000n1_com_inner_down
+# COM inner knob
+PFD_6A = sim/GPS/g1000n1_com_inner_up
+# COM knob push (COM1/COM2)
+PFD_6F = sim/GPS/g1000n1_com12
+# BARO knob
+PFD_67 = sim/GPS/g1000n1_baro_down
+# BARO knob
+PFD_66 = sim/GPS/g1000n1_baro_up
+# CRS knob
+PFD_69 = sim/GPS/g1000n1_crs_down  fast  jump=sim/cockpit2/radios/actuators/nav1_obs_deg_mag_pilot|sim/cockpit2/radios/actuators/nav2_obs_deg_mag_pilot|-:-1:360  jump_by=sim/cockpit2/radios/actuators/HSI_source_select_pilot
+# CRS knob
+PFD_68 = sim/GPS/g1000n1_crs_up  fast  jump=sim/cockpit2/radios/actuators/nav1_obs_deg_mag_pilot|sim/cockpit2/radios/actuators/nav2_obs_deg_mag_pilot|-:+1:360  jump_by=sim/cockpit2/radios/actuators/HSI_source_select_pilot
+# CRS knob push (sync)
+PFD_70 = sim/GPS/g1000n1_crs_sync
+# RANGE knob
+PFD_C0 = sim/GPS/g1000n1_range_up
+# RANGE knob
+PFD_C1 = sim/GPS/g1000n1_range_down
+# RANGE joystick push (pan)
+PFD_20 = sim/GPS/g1000n1_pan_push
+# Joystick right (held until released)
+PFD_C4 = +sim/GPS/g1000n1_pan_right
+# Joystick left (held until released)
+PFD_C2 = +sim/GPS/g1000n1_pan_left
+# Joystick up (held until released)
+PFD_C6 = +sim/GPS/g1000n1_pan_up
+# Joystick down (held until released)
+PFD_C8 = +sim/GPS/g1000n1_pan_down
+# FMS inner knob
+PFD_26 = sim/GPS/g1000n1_fms_inner_up
+# FMS inner knob
+PFD_27 = sim/GPS/g1000n1_fms_inner_down
+# FMS outer knob
+PFD_28 = sim/GPS/g1000n1_fms_outer_up
+# FMS outer knob
+PFD_29 = sim/GPS/g1000n1_fms_outer_down
+# FMS knob push (cursor)
+PFD_BE = sim/GPS/g1000n1_cursor
+# Direct-To
+PFD_D2 = sim/GPS/g1000n1_direct
+# MENU
+PFD_B8 = sim/GPS/g1000n1_menu
+# FPL
+PFD_D4 = sim/GPS/g1000n1_fpl
+# PROC
+PFD_B6 = sim/GPS/g1000n1_proc
+# CLR (held, so X-Plane sees a real press and release)
+PFD_D6 = +sim/GPS/g1000n1_clr
+# ENT
+PFD_B4 = sim/GPS/g1000n1_ent
+
+[MFD]
+# ---- MFD bezel (MFD) ----
+
+# --- Left side ---
+# NAV VOL knob
+MFD_4D = sim/GPS/g1000n3_nvol_dn
+# NAV VOL knob
+MFD_4C = sim/GPS/g1000n3_nvol_up
+# NAV VOL push (ID) - long press toggles avionics
+MFD_4E = sim/GPS/g1000n3_nvol
+MFD_4E_L = sim/systems/avionics_toggle
+# NAV flip-flop
+MFD_4A = sim/GPS/g1000n3_nav_ff
+# NAV outer knob
+MFD_53 = sim/GPS/g1000n3_nav_outer_down
+# NAV outer knob
+MFD_52 = sim/GPS/g1000n3_nav_outer_up
+# NAV inner knob
+MFD_51 = sim/GPS/g1000n3_nav_inner_down
+# NAV inner knob
+MFD_50 = sim/GPS/g1000n3_nav_inner_up
+# NAV knob push (NAV1/NAV2)
+MFD_54 = sim/GPS/g1000n3_nav12
+# HDG knob
+MFD_45 = sim/GPS/g1000n3_hdg_down  fast  jump=sim/cockpit2/autopilot/heading_dial_deg_mag_pilot:-1:360
+# HDG knob
+MFD_44 = sim/GPS/g1000n3_hdg_up  fast  jump=sim/cockpit2/autopilot/heading_dial_deg_mag_pilot:+1:360
+# HDG knob push (sync)
+MFD_56 = sim/GPS/g1000n3_hdg_sync
+
+# --- Autopilot keys ---
+# AP
+MFD_5C = sim/GPS/g1000n3_ap
+# FD
+MFD_40 = sim/GPS/g1000n3_fd
+# HDG
+MFD_64 = sim/GPS/g1000n3_hdg
+# ALT
+MFD_42 = sim/GPS/g1000n3_alt
+# NAV
+MFD_62 = sim/GPS/g1000n3_nav
+# VNV
+MFD_3C = sim/GPS/g1000n3_vnv
+# APR
+MFD_60 = sim/GPS/g1000n3_apr
+# BC
+MFD_3A = sim/GPS/g1000n3_bc
+# VS
+MFD_5E = sim/GPS/g1000n3_vs
+# FLC
+MFD_5A = sim/GPS/g1000n3_flc
+# NOSE UP - long press = 5 steps
+MFD_38 = sim/GPS/g1000n3_nose_up
+MFD_38_L = sim/GPS/g1000n3_nose_up*5
+# NOSE DN - long press = 5 steps
+MFD_3E = sim/GPS/g1000n3_nose_down
+MFD_3E_L = sim/GPS/g1000n3_nose_down*5
+# ALT outer knob
+MFD_49 = sim/GPS/g1000n3_alt_outer_down
+# ALT outer knob
+MFD_48 = sim/GPS/g1000n3_alt_outer_up
+# ALT inner knob
+MFD_47 = sim/GPS/g1000n3_alt_inner_down
+# ALT inner knob
+MFD_46 = sim/GPS/g1000n3_alt_inner_up
+# ALT knob push (X-Plane has no command for it)
+MFD_58 = unassigned
+
+# --- Softkeys ---
+# Softkey 1
+MFD_9C = sim/GPS/g1000n3_softkey1
+# Softkey 2
+MFD_9E = sim/GPS/g1000n3_softkey2
+# Softkey 3
+MFD_A0 = sim/GPS/g1000n3_softkey3
+# Softkey 4
+MFD_A2 = sim/GPS/g1000n3_softkey4
+# Softkey 5
+MFD_A4 = sim/GPS/g1000n3_softkey5
+# Softkey 6
+MFD_A6 = sim/GPS/g1000n3_softkey6
+# Softkey 7
+MFD_A8 = sim/GPS/g1000n3_softkey7
+# Softkey 8
+MFD_AA = sim/GPS/g1000n3_softkey8
+# Softkey 9
+MFD_AC = sim/GPS/g1000n3_softkey9
+# Softkey 10
+MFD_AE = sim/GPS/g1000n3_softkey10
+# Softkey 11
+MFD_B0 = sim/GPS/g1000n3_softkey11
+# Softkey 12
+MFD_B2 = sim/GPS/g1000n3_softkey12
+
+# --- Right side ---
+# COM VOL knob
+MFD_25 = sim/GPS/g1000n3_cvol_dn
+# COM VOL knob
+MFD_24 = sim/GPS/g1000n3_cvol_up
+# COM VOL push (squelch)
+MFD_CE = sim/GPS/g1000n3_cvol
+# COM flip-flop
+MFD_CA = sim/GPS/g1000n3_com_ff
+# COM outer knob
+MFD_6D = sim/GPS/g1000n3_com_outer_down
+# COM outer knob
+MFD_6C = sim/GPS/g1000n3_com_outer_up
+# COM inner knob
+MFD_6B = sim/GPS/g1000n3_com_inner_down
+# COM inner knob
+MFD_6A = sim/GPS/g1000n3_com_inner_up
+# COM knob push (COM1/COM2)
+MFD_6F = sim/GPS/g1000n3_com12
+# BARO knob
+MFD_67 = sim/GPS/g1000n3_baro_down
+# BARO knob
+MFD_66 = sim/GPS/g1000n3_baro_up
+# CRS knob
+MFD_69 = sim/GPS/g1000n3_crs_down  fast  jump=sim/cockpit2/radios/actuators/nav1_obs_deg_mag_pilot|sim/cockpit2/radios/actuators/nav2_obs_deg_mag_pilot|-:-1:360  jump_by=sim/cockpit2/radios/actuators/HSI_source_select_pilot
+# CRS knob
+MFD_68 = sim/GPS/g1000n3_crs_up  fast  jump=sim/cockpit2/radios/actuators/nav1_obs_deg_mag_pilot|sim/cockpit2/radios/actuators/nav2_obs_deg_mag_pilot|-:+1:360  jump_by=sim/cockpit2/radios/actuators/HSI_source_select_pilot
+# CRS knob push (sync)
+MFD_70 = sim/GPS/g1000n3_crs_sync
+# RANGE knob
+MFD_C0 = sim/GPS/g1000n3_range_up
+# RANGE knob
+MFD_C1 = sim/GPS/g1000n3_range_down
+# RANGE joystick push (pan)
+MFD_20 = sim/GPS/g1000n3_pan_push
+# Joystick right (held until released)
+MFD_C4 = +sim/GPS/g1000n3_pan_right
+# Joystick left (held until released)
+MFD_C2 = +sim/GPS/g1000n3_pan_left
+# Joystick up (held until released)
+MFD_C6 = +sim/GPS/g1000n3_pan_up
+# Joystick down (held until released)
+MFD_C8 = +sim/GPS/g1000n3_pan_down
+# FMS inner knob
+MFD_26 = sim/GPS/g1000n3_fms_inner_up
+# FMS inner knob
+MFD_27 = sim/GPS/g1000n3_fms_inner_down
+# FMS outer knob
+MFD_28 = sim/GPS/g1000n3_fms_outer_up
+# FMS outer knob
+MFD_29 = sim/GPS/g1000n3_fms_outer_down
+# FMS knob push (cursor)
+MFD_BE = sim/GPS/g1000n3_cursor
+# Direct-To
+MFD_D2 = sim/GPS/g1000n3_direct
+# MENU
+MFD_B8 = sim/GPS/g1000n3_menu
+# FPL
+MFD_D4 = sim/GPS/g1000n3_fpl
+# PROC
+MFD_B6 = sim/GPS/g1000n3_proc
+# CLR (held, so X-Plane sees a real press and release)
+MFD_D6 = +sim/GPS/g1000n3_clr
+# ENT
+MFD_B4 = sim/GPS/g1000n3_ent

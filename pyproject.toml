@@ -1,0 +1,22 @@
+[project]
+name = "xplane-simionic-g1000-ble-bridge"
+version = "0.1.0"
+description = "Bridge Simionic G1000 Bluetooth LE bezels to X-Plane 12 via its built-in Web API"
+requires-python = ">=3.11"
+dependencies = ["bleak>=1.0", "websockets>=13"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+xpbridge = "xpbridge.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["xpbridge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

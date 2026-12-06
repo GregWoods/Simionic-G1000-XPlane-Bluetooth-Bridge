@@ -1,0 +1,346 @@
+# =====================================================================
+# Command map TEMPLATE for a Simionic SHB1000 bezel -> X-Plane 12
+#
+# Copy this file, fill in the commands your aircraft uses, and register it
+# in settings.toml under a new [[maps]] block.
+#
+# Finding command names:
+#   - X-Plane 12/Resources/plugins/Commands.txt (built-in commands)
+#   - Settings > Keyboard in X-Plane (search, hover for the command name)
+#   - Third-party aircraft often add their own (e.g. via DataRefTool)
+#
+# Line format:  ROLE_XX = value      or   ROLE_XX_L = value  (long press)
+#   ROLE  = PFD or MFD (the role you gave the bezel)
+#   XX    = the byte the bezel sends, in hex. Press [C] in the bridge
+#           console to see the bytes your bezel sends.
+#   value = one or more steps separated by commas, optionally in quotes:
+#             sim/some/command        press and release once
+#             sim/some/command*3      press and release 3 times
+#             +sim/some/command       hold while the button is held
+#                                     (released when the bezel sends XX+1)
+#           or "unassigned" / "" to do nothing.
+#   Add jump=dataref:step[:wrap] to a knob line so fast turns that outrun
+#   X-Plane (one command per frame) write the dataref directly instead of
+#   dropping clicks, e.g.
+#     PFD_44 = sim/GPS/g1000n1_hdg_up  jump=sim/cockpit2/autopilot/heading_dial_deg_mag_pilot:+1:360
+#   Add the word fast at the end of a knob line to opt in to acceleration
+#   (turning quickly sends bigger steps), e.g.  PFD_44 = sim/x/hdg_up  fast
+#
+# Knob bytes come in pairs (one per direction). Button presses send XX and
+# their release sends XX+1; releases don't need entries.
+# Lines starting with # are comments; [Section] lines are ignored.
+# =====================================================================
+
+[PFD]
+# ---- PFD bezel (command) ----
+
+# --- Left side ---
+# NAV VOL knob
+PFD_4D = unassigned
+# NAV VOL knob
+PFD_4C = unassigned
+# NAV VOL push (ID) - long press toggles avionics
+PFD_4E = unassigned
+# NAV flip-flop
+PFD_4A = unassigned
+# NAV outer knob
+PFD_53 = unassigned
+# NAV outer knob
+PFD_52 = unassigned
+# NAV inner knob
+PFD_51 = unassigned
+# NAV inner knob
+PFD_50 = unassigned
+# NAV knob push (NAV1/NAV2)
+PFD_54 = unassigned
+# HDG knob
+PFD_45 = unassigned
+# HDG knob
+PFD_44 = unassigned
+# HDG knob push (sync)
+PFD_56 = unassigned
+
+# --- Autopilot keys ---
+# AP
+PFD_5C = unassigned
+# FD
+PFD_40 = unassigned
+# HDG
+PFD_64 = unassigned
+# ALT
+PFD_42 = unassigned
+# NAV
+PFD_62 = unassigned
+# VNV
+PFD_3C = unassigned
+# APR
+PFD_60 = unassigned
+# BC
+PFD_3A = unassigned
+# VS
+PFD_5E = unassigned
+# FLC
+PFD_5A = unassigned
+# NOSE UP - long press = 5 steps
+PFD_38 = unassigned
+# NOSE DN - long press = 5 steps
+PFD_3E = unassigned
+# ALT outer knob
+PFD_49 = unassigned
+# ALT outer knob
+PFD_48 = unassigned
+# ALT inner knob
+PFD_47 = unassigned
+# ALT inner knob
+PFD_46 = unassigned
+# ALT knob push (X-Plane has no command for it)
+PFD_58 = unassigned
+
+# --- Softkeys ---
+# Softkey 1
+PFD_9C = unassigned
+# Softkey 2
+PFD_9E = unassigned
+# Softkey 3
+PFD_A0 = unassigned
+# Softkey 4
+PFD_A2 = unassigned
+# Softkey 5
+PFD_A4 = unassigned
+# Softkey 6
+PFD_A6 = unassigned
+# Softkey 7
+PFD_A8 = unassigned
+# Softkey 8
+PFD_AA = unassigned
+# Softkey 9
+PFD_AC = unassigned
+# Softkey 10
+PFD_AE = unassigned
+# Softkey 11
+PFD_B0 = unassigned
+# Softkey 12
+PFD_B2 = unassigned
+
+# --- Right side ---
+# COM VOL knob
+PFD_25 = unassigned
+# COM VOL knob
+PFD_24 = unassigned
+# COM VOL push (squelch)
+PFD_CE = unassigned
+# COM flip-flop
+PFD_CA = unassigned
+# COM outer knob
+PFD_6D = unassigned
+# COM outer knob
+PFD_6C = unassigned
+# COM inner knob
+PFD_6B = unassigned
+# COM inner knob
+PFD_6A = unassigned
+# COM knob push (COM1/COM2)
+PFD_6F = unassigned
+# BARO knob
+PFD_67 = unassigned
+# BARO knob
+PFD_66 = unassigned
+# CRS knob
+PFD_69 = unassigned
+# CRS knob
+PFD_68 = unassigned
+# CRS knob push (sync)
+PFD_70 = unassigned
+# RANGE knob
+PFD_C0 = unassigned
+# RANGE knob
+PFD_C1 = unassigned
+# RANGE joystick push (pan)
+PFD_20 = unassigned
+# Joystick right (held until released)
+PFD_C4 = unassigned
+# Joystick left (held until released)
+PFD_C2 = unassigned
+# Joystick up (held until released)
+PFD_C6 = unassigned
+# Joystick down (held until released)
+PFD_C8 = unassigned
+# FMS inner knob
+PFD_26 = unassigned
+# FMS inner knob
+PFD_27 = unassigned
+# FMS outer knob
+PFD_28 = unassigned
+# FMS outer knob
+PFD_29 = unassigned
+# FMS knob push (cursor)
+PFD_BE = unassigned
+# Direct-To
+PFD_D2 = unassigned
+# MENU
+PFD_B8 = unassigned
+# FPL
+PFD_D4 = unassigned
+# PROC
+PFD_B6 = unassigned
+# CLR (held, so X-Plane sees a real press and release)
+PFD_D6 = unassigned
+# ENT
+PFD_B4 = unassigned
+
+[MFD]
+# ---- MFD bezel (command) ----
+
+# --- Left side ---
+# NAV VOL knob
+MFD_4D = unassigned
+# NAV VOL knob
+MFD_4C = unassigned
+# NAV VOL push (ID) - long press toggles avionics
+MFD_4E = unassigned
+# NAV flip-flop
+MFD_4A = unassigned
+# NAV outer knob
+MFD_53 = unassigned
+# NAV outer knob
+MFD_52 = unassigned
+# NAV inner knob
+MFD_51 = unassigned
+# NAV inner knob
+MFD_50 = unassigned
+# NAV knob push (NAV1/NAV2)
+MFD_54 = unassigned
+# HDG knob
+MFD_45 = unassigned
+# HDG knob
+MFD_44 = unassigned
+# HDG knob push (sync)
+MFD_56 = unassigned
+
+# --- Autopilot keys ---
+# AP
+MFD_5C = unassigned
+# FD
+MFD_40 = unassigned
+# HDG
+MFD_64 = unassigned
+# ALT
+MFD_42 = unassigned
+# NAV
+MFD_62 = unassigned
+# VNV
+MFD_3C = unassigned
+# APR
+MFD_60 = unassigned
+# BC
+MFD_3A = unassigned
+# VS
+MFD_5E = unassigned
+# FLC
+MFD_5A = unassigned
+# NOSE UP - long press = 5 steps
+MFD_38 = unassigned
+# NOSE DN - long press = 5 steps
+MFD_3E = unassigned
+# ALT outer knob
+MFD_49 = unassigned
+# ALT outer knob
+MFD_48 = unassigned
+# ALT inner knob
+MFD_47 = unassigned
+# ALT inner knob
+MFD_46 = unassigned
+# ALT knob push (X-Plane has no command for it)
+MFD_58 = unassigned
+
+# --- Softkeys ---
+# Softkey 1
+MFD_9C = unassigned
+# Softkey 2
+MFD_9E = unassigned
+# Softkey 3
+MFD_A0 = unassigned
+# Softkey 4
+MFD_A2 = unassigned
+# Softkey 5
+MFD_A4 = unassigned
+# Softkey 6
+MFD_A6 = unassigned
+# Softkey 7
+MFD_A8 = unassigned
+# Softkey 8
+MFD_AA = unassigned
+# Softkey 9
+MFD_AC = unassigned
+# Softkey 10
+MFD_AE = unassigned
+# Softkey 11
+MFD_B0 = unassigned
+# Softkey 12
+MFD_B2 = unassigned
+
+# --- Right side ---
+# COM VOL knob
+MFD_25 = unassigned
+# COM VOL knob
+MFD_24 = unassigned
+# COM VOL push (squelch)
+MFD_CE = unassigned
+# COM flip-flop
+MFD_CA = unassigned
+# COM outer knob
+MFD_6D = unassigned
+# COM outer knob
+MFD_6C = unassigned
+# COM inner knob
+MFD_6B = unassigned
+# COM inner knob
+MFD_6A = unassigned
+# COM knob push (COM1/COM2)
+MFD_6F = unassigned
+# BARO knob
+MFD_67 = unassigned
+# BARO knob
+MFD_66 = unassigned
+# CRS knob
+MFD_69 = unassigned
+# CRS knob
+MFD_68 = unassigned
+# CRS knob push (sync)
+MFD_70 = unassigned
+# RANGE knob
+MFD_C0 = unassigned
+# RANGE knob
+MFD_C1 = unassigned
+# RANGE joystick push (pan)
+MFD_20 = unassigned
+# Joystick right (held until released)
+MFD_C4 = unassigned
+# Joystick left (held until released)
+MFD_C2 = unassigned
+# Joystick up (held until released)
+MFD_C6 = unassigned
+# Joystick down (held until released)
+MFD_C8 = unassigned
+# FMS inner knob
+MFD_26 = unassigned
+# FMS inner knob
+MFD_27 = unassigned
+# FMS outer knob
+MFD_28 = unassigned
+# FMS outer knob
+MFD_29 = unassigned
+# FMS knob push (cursor)
+MFD_BE = unassigned
+# Direct-To
+MFD_D2 = unassigned
+# MENU
+MFD_B8 = unassigned
+# FPL
+MFD_D4 = unassigned
+# PROC
+MFD_B6 = unassigned
+# CLR (held, so X-Plane sees a real press and release)
+MFD_D6 = unassigned
+# ENT
+MFD_B4 = unassigned

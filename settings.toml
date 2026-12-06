@@ -1,0 +1,41 @@
+# =====================================================================
+# Simionic G1000 -> X-Plane 12 bridge settings
+# Paths are relative to this file. Restart the bridge after editing
+# (map files can be reloaded live with [M]).
+# =====================================================================
+
+[general]
+default_map = "laminar_g1000"   # map used when no aircraft-specific map matches
+print_commands = false          # start with command echo on ([C] toggles it)
+log_file = ""                   # e.g. "bridge.log" to also log to a file
+
+[xplane]
+port = 8086                     # change if X-Plane runs with --web_server_port=NNNN
+
+[bezel]
+# Bezels are found by Bluetooth name; the ones you pair are remembered in
+# known_devices.json (address and PFD/MFD role), written by the app.
+name_filter = "SHB1000"
+characteristic_uuid = "f62a9f56-f29e-48a8-a317-47ee37a58999"
+brightness_characteristic_uuid = "f62a9f56-f29e-48a8-a317-47ee37a58999"
+default_brightness = 4          # backlight 0 (off) - 4 (full) at start-up
+backlight_off_without_sim = true   # dark backlight while X-Plane isn't connected
+long_press_ms = 1000            # hold time for ROLE_XX_L map entries
+
+# ---------------------------------------------------------------------
+# Command maps. "aircraft" holds parts of .acf paths (case-insensitive)
+# that should use this map automatically. Aircraft you have flown are
+# remembered in aircraft_maps.json; press [A] in the console to change.
+# ---------------------------------------------------------------------
+[[maps]]
+id = "laminar_g1000"
+name = "Laminar G1000 (X-Plane built-in)"
+file = "maps/laminar_g1000.map"
+aircraft = ["Cessna_172SP_G1000.acf"]
+
+# Example for another aircraft: copy maps/template.map, fill it in, then:
+# [[maps]]
+# id = "my_aircraft"
+# name = "My Aircraft G1000"
+# file = "maps/my_aircraft.map"
+# aircraft = ["My Aircraft Folder/"]
